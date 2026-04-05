@@ -1,0 +1,16 @@
+/**
+ * styles/index.css
+ * Import barrel — load order matters:
+ *   1. Variables (tokens)
+ *   2. Global reset
+ *   3. Shared components
+ *   4. Layout
+ *   5. Feature-specific
+ */
+@import './variables.css';
+@import './global.css';
+@import './components.css';
+@import './layout.css';
+@import './table.css';
+@import './charts.css';
+@import './map.css';

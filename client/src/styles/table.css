@@ -1,0 +1,127 @@
+/**
+ * table.css
+ * Sequence data table, filter bar, pagination
+ */
+
+/* ── Filter bar ────────────────────────────────────────────── */
+.filter-bar {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+  flex-wrap:   wrap;
+}
+
+.filter-bar .input-wrap  { flex: 1; min-width: 180px; }
+.filter-bar .select-wrap { min-width: 130px; }
+
+.filter-reset {
+  margin-left: auto;
+}
+
+/* ── Table wrapper ─────────────────────────────────────────── */
+.table-scroll {
+  overflow-x: auto;
+  margin-top: var(--space-2);
+}
+
+/* ── Data table ────────────────────────────────────────────── */
+.data-table {
+  width:           100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  font-family:    var(--font-mono);
+  font-size:      10px;
+  font-weight:    500;
+  color:          var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding:        8px var(--space-3);
+  text-align:     left;
+  border-bottom:  1px solid var(--border-subtle);
+  white-space:    nowrap;
+}
+
+.data-table td {
+  padding:      9px var(--space-3);
+  font-size:    12px;
+  color:        var(--text-primary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  white-space:  nowrap;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255,255,255,0.025);
+}
+
+.data-table .col-epi {
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--accent-cyan);
+}
+
+.data-table .col-date {
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--text-muted);
+}
+
+.data-table .col-sub {
+  color: var(--text-secondary);
+}
+
+/* ── Table footer ──────────────────────────────────────────── */
+.table-footer {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-top:      var(--space-3);
+  padding-top:     var(--space-3);
+  border-top:      1px solid var(--border-subtle);
+  font-family:     var(--font-mono);
+  font-size:       10px;
+  color:           var(--text-muted);
+  flex-wrap:       wrap;
+  gap:             var(--space-2);
+}
+
+/* ── Pagination ────────────────────────────────────────────── */
+.pagination {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+}
+
+.page-btn {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           28px;
+  height:          28px;
+  border-radius:   var(--radius-sm);
+  border:          1px solid var(--border-subtle);
+  background:      transparent;
+  color:           var(--text-secondary);
+  cursor:          pointer;
+  font-family:     var(--font-mono);
+  font-size:       11px;
+  transition:      all var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled) {
+  background:    var(--bg-elevated);
+  border-color:  var(--border-default);
+  color:         var(--text-primary);
+}
+
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor:  not-allowed;
+}
+
+.page-info {
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--text-muted);
+}

@@ -1,0 +1,202 @@
+/**
+ * charts.css
+ * Styles for recharts wrappers, pie legend, lineage bars, subregion list
+ */
+
+/* ── Recharts overrides ────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+}
+
+.recharts-tooltip-wrapper { outline: none !important; }
+
+.chart-tooltip {
+  background:    var(--bg-surface);
+  border:        1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding:       8px 12px;
+  min-width:     120px;
+}
+
+.chart-tooltip-label {
+  font-family:   var(--font-mono);
+  font-size:     10px;
+  color:         var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.chart-tooltip-row {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--text-secondary);
+}
+
+/* ── Pie chart legend ──────────────────────────────────────── */
+.pie-legend {
+  display:        flex;
+  flex-direction: column;
+  gap:            5px;
+  margin-top:     var(--space-2);
+}
+
+.pie-legend-row {
+  display:     flex;
+  align-items: center;
+  gap:         7px;
+}
+
+.pie-legend-dot {
+  width:         8px;
+  height:        8px;
+  border-radius: 2px;
+  flex-shrink:   0;
+}
+
+.pie-legend-name {
+  font-family: var(--font-mono);
+  font-size:   10px;
+  color:       var(--text-secondary);
+  flex:        1;
+}
+
+.pie-legend-value {
+  font-family: var(--font-mono);
+  font-size:   10px;
+}
+
+/* ── Subregion list ────────────────────────────────────────── */
+.subregion-list {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-3);
+  margin-top:     var(--space-1);
+}
+
+.subregion-row {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-3);
+}
+
+.subregion-info { min-width: 128px; }
+
+.subregion-name {
+  font-size:   12px;
+  color:       var(--text-primary);
+  font-weight: 500;
+}
+
+.subregion-meta {
+  font-family: var(--font-mono);
+  font-size:   9px;
+  color:       var(--text-muted);
+}
+
+.subregion-bar-bg {
+  flex:          1;
+  height:        6px;
+  background:    var(--bg-overlay);
+  border-radius: 3px;
+  overflow:      hidden;
+}
+
+.subregion-bar-fill {
+  height:        100%;
+  border-radius: 3px;
+  transition:    width 0.7s ease;
+}
+
+.subregion-count {
+  font-family: var(--font-mono);
+  font-size:   11px;
+  min-width:   36px;
+  text-align:  right;
+}
+
+/* ── Lineage stacked bars ──────────────────────────────────── */
+.lineage-grid {
+  display:        flex;
+  flex-direction: column;
+  gap:            7px;
+}
+
+.lineage-row {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-3);
+}
+
+.lineage-country {
+  font-size:   11px;
+  color:       var(--text-secondary);
+  min-width:   196px;
+  text-align:  right;
+  flex-shrink: 0;
+}
+
+.lineage-bars {
+  flex:          1;
+  display:       flex;
+  height:        24px;
+  border-radius: var(--radius-sm);
+  overflow:      hidden;
+  gap:           1px;
+}
+
+.lineage-bar {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  min-width:       1px;
+  cursor:          default;
+  transition:      opacity var(--transition-fast);
+}
+
+.lineage-bar:hover { opacity: 0.78; }
+
+.lineage-bar-label {
+  font-size:   9px;
+  font-family: var(--font-mono);
+  color:       rgba(0, 0, 0, 0.75);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Lineage legend ────────────────────────────────────────── */
+.lineage-legend {
+  display:      flex;
+  flex-wrap:    wrap;
+  gap:          var(--space-2);
+  margin-top:   var(--space-4);
+  padding-top:  var(--space-4);
+  border-top:   1px solid var(--border-subtle);
+}
+
+.lineage-legend-item {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.lineage-legend-swatch {
+  width:         8px;
+  height:        8px;
+  border-radius: 2px;
+  flex-shrink:   0;
+}
+
+.lineage-legend-label {
+  font-family: var(--font-mono);
+  font-size:   10px;
+  color:       var(--text-secondary);
+}
+
+/* ── Responsive chart shrink ───────────────────────────────── */
+@media (max-width: 768px) {
+  .lineage-country { min-width: 110px; font-size: 10px; }
+}
